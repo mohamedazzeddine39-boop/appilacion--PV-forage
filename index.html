@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فضاء شرطة المياه - النسخة الاحترافية الشاملة</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root { --main-color: #2c3e50; --accent-color: #2980b9; --bg-body: #f4f6f9; }
+    body { font-family: 'Cairo', sans-serif; background-color: var(--bg-body); color: #000; overflow-x: hidden; margin: 0; }
+    
+    #pv-constatation .input-form-container { background-color: #87CEEB !important; color: black !important; border-top: none; }
+    #bordereau .input-form-container { background-color: #87CEEB !important; color: black !important; border-top: none; }
+
+         #login-screen { position: fixed; inset: 0; background: #1a252f url('PE01.png') no-repeat center center; background-size: cover; z-index: 10000; display: flex; align-items: center; justify-content: center; }
+    #login-screen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26, 37, 47, 0.9), rgba(41, 128, 185, 0.8)); z-index: 1; }
+    .login-card { position: relative; z-index: 2; background: rgba(255, 255, 255, 0.98); padding: 2.5rem; border-radius: 20px; width: 450px; text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+  body { background: url('PE01.png') no-repeat center center fixed; background-size: cover; margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+        #main-dashboard {
+    display: grid;
+    padding: 40px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 600px;
+    margin: 50px auto;
+    
+    /* Cadre 3D Transparent (Glassmorphism) */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), 
+                inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-item {
+    /* Couleur Vert Émeraude 3D */
+    background: linear-gradient(145deg, #10b981, #065f46);
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: white;
+    
+    /* Effet d'ombre 3D */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3), 
+                inset -4px -4px 10px rgba(0,0,0,0.2),
+                inset 4px 4px 10px rgba(255,255,255,0.2);
+}
+
+
+
+.dashboard-item i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+    /* Effet néon léger sur l'icône */
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+}
+
+.dashboard-item span {
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* تنسيق زر الخروج الاحترافي */
+.logout-wrapper {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.btn-logout {
+    background: rgba(220, 53, 69, 0.2); /* أحمر شفاف */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+
+/* إذا كانت الأيقونة داخل الشبكة (Grid) فاستخدم هذا التنسيق */
+.dashboard-item.logout-item {
+    background: linear-gradient(145deg, #e74c3c, #c0392b) !important;
+}
+        .a4-page { background: white; width: 210mm; min-height: 290mm; padding: 15mm; margin: 20px auto; border: 1px solid #ccc; direction: rtl; position: relative; display: none; }
+        .preview-mode .a4-page { display: block; }
+        .preview-mode .input-form-container, .preview-mode .model-container-reduced { display: none; }
+
+        .input-line { border: none; border-bottom: 1px dotted #000; background: transparent; text-align: center; outline: none; font-weight: bold; }
+        
+    /* AJOUTS SPÉCIFIQUES POUR ANDROID / MOBILE - SANS SUPPRIMER VOS RÈGLES */
+    @media (max-width: 768px) {
+        .login-card { width: 90%; padding: 1.5rem; }
+        #main-dashboard { width: 95%; padding: 15px; gap: 10px; }
+        .dashboard-item { padding: 15px 5px; }
+        .dashboard-item i { font-size: 2rem; }
+        
+        /* Forcer les conteneurs à prendre toute la largeur sur mobile */
+        .white-box-nav, .model-container-reduced, .input-form-container { 
+            width: 100% !important; 
+            margin: 5px 0 !important; 
+            padding: 10px !important;
+        }
+        
+        .white-box-nav { flex-direction: column; height: auto; gap: 10px; }
+        .white-box-nav .d-flex { flex-wrap: wrap; justify-content: center; gap: 5px; }
+
+        .a4-page { 
+            width: 100% !important; 
+            height: auto !important; 
+            min-height: auto !important; 
+            padding: 10px !important; 
+            font-size: 11px !important; 
+            overflow-x: hidden;
+        }
+        
+        /* Empêcher le zoom sur les inputs sous Android */
+        input, select, textarea { font-size: 16px !important; }
+        
+        .section-title { font-size: 1.2rem; }
+        .input-line { width: 80px !important; }
+    }
+
+        @media print {
+        @page { size: A4; margin: 0; }
+        
+        /* إخفاء كل شيء بشكل افتراضي */
+        html, body { height: auto; overflow: visible; }
+        .no-print, #main-dashboard, .input-form-container, .btn, script, .app-nav { 
+            display: none !important; 
+        }
+
+        /* إخفاء جميع الأقسام */
+        .content-section { display: none !important; }
+
+        /* إظهار القسم النشط حالياً فقط */
+        /* القسم الذي لا يحتوي على d-none هو الذي سيتم طباعته */
+        .content-section:not(.d-none) { 
+            display: block !important; 
+        }
+
+        .a4-page { 
+            display: block !important; 
+            border: none !important; 
+            width: 210mm !important; 
+            height: 297mm !important; 
+            padding: 10mm !important; 
+            margin: 0 !important; 
+            box-shadow: none !important; 
+            transform: scale(1); 
+        }
+    }
+/* تنسيق الجدول الرسمي لضمان الانضباط داخل الورقة */
+    .official-table {
+        width: 100% !important; /* الجدول يأخذ عرض الورقة كاملاً دون زيادة */
+        table-layout: fixed;    /* توزيع الأعمدة بشكل ثابت ومنع تمددها للخارج */
+        border-collapse: collapse;
+        margin-top: 20px;
+        word-wrap: break-word;  /* كسر الكلمات الطويلة لتبقى داخل الخلية */
+    }
+
+    .official-table th, .official-table td {
+        border: 1px solid black !important;
+        padding: 8px 5px;
+        text-align: center;
+        vertical-align: middle;
+        overflow: hidden;       /* إخفاء أي محتوى يبرز للخارج */
+        font-size: 14px;        /* حجم خط مناسب للطباعة */
+    }
+
+    /* ضمان بقاء النصوص الطويلة داخل حدود الخلية */
+    .official-table td div {
+        white-space: normal;    /* السماح للنص بالنزول لسطر جديد */
+        text-align: right;      /* محاذاة النص لليمين للبيانات العربية */
+        padding: 2px;
+    }
+
+    @media print {
+        .a4-page {
+            width: 210mm;
+            height: 297mm;
+            padding: 15mm !important; /* هوامش الورقة الرسمية */
+            margin: 0;
+            border: none;
+            box-shadow: none;
+        }
+    }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="login-card">
+        <img src="image_0.png" style="height: 80px; margin-bottom: 15px;">
+        <h4 class="fw-bold text-primary">تطبيــق خــــاص بإنجـــاز محضـــر معاينـــة نقطــــة حفــــر / Concept and Achievement - SOUAI. M.A-I.C/SDH/N'GAOUS</h4>
+        <form onsubmit="handleLogin(event)">
+            <input type="text" id="auth_name" class="form-control mb-2 text-center" placeholder="اسم التقني" required>
+            <div class="row g-2 mb-2">
+                <div class="col-6"><input type="text" id="auth_wilaya" class="form-control text-center" placeholder="الولاية" required></div>
+                <div class="col-6"><input type="text" id="auth_rank" class="form-control text-center" placeholder="الرتبة" required></div>
+            </div>
+            <input type="password" id="auth_pin" class="form-control mb-3 text-center" placeholder="PIN" maxlength="4" required>
+            <button type="submit" class="btn btn-primary w-100 rounded-pill">دخول آمن</button>
+        </form>
+    </div>
+</div>
+
+<div id="main-dashboard" style="display:none">
+    <div class="dashboard-item" onclick="openSection('pv-constatation')"><i class="fas fa-file-invoice"></i><br>محضر معاينة</div>
+    <div class="dashboard-item" onclick="openSection('bordereau')"><i class="fas fa-envelope-open-text"></i><br>جدول إرسال</div>
+    <div class="dashboard-item" onclick="openSection('archive')"><i class="fas fa-archive"></i><br>الأرشيف</div>
+    <div class="dashboard-item" onclick="location.reload()" style="background:#d9534f;"><i class="fas fa-power-off"></i><br>خروج</div>
+</div>
+ 
+<div id="app-interface" style="display:none">
+    <div id="pv-constatation" class="content-section ">
+        <div class="container no-print mt-3">
+            <div class="d-flex justify-content-between align-items-center bg-white p-3 rounded shadow-sm border">
+                <h5 class="m-0 fw-bold">تحرير محضر معاينة</h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-dark btn-sm" onclick="backToDashboard()">الرئيسية</button>
+                    <button class="btn btn-info btn-sm text-white" onclick="toggleMode('pv-constatation')">معاينة</button>
+                    <button class="btn btn-danger btn-sm" onclick="saveAsPDF('form-constatation', 'محضر_معاينة')">حفظ PDF</button>
+                    <button class="btn btn-success btn-sm" onclick="saveArchive('معاينة', 'inf9', 'form-constatation')">حفظ وأرشفة</button>
+                    <button class="btn btn-primary btn-sm" onclick="window.print()">طباعة</button>
+                    <button class="btn btn-warning btn-sm" onclick="resetForms()">جديد (مسح)</button> 
+                </div>
+            </div>
+        </div>
+
+        <div class="model-container-reduced no-print container mt-3">
+            <div class="input-form-container p-4 bg-white shadow-sm border-top border-4 border-info rounded">
+                <h6 class="fw-bold text-center mb-3 text-info"><i class="fas fa-database me-2"></i>لوحة إدخال كافة بيانات المحضر</h6>
+                <div class="row g-2">
+                    <div class="col-12"><div class="px-2 py-1 bg-light border-start border-3 border-info fw-bold small">1. المعلومات الإدارية</div></div>
+                    <div class="col-md-2"><label class="small fw-bold">ولاية</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf1')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">دائرة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf1_dept')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">رقم المحضر</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf2')"></div>
+                    <div class="col-md-1"><label class="small fw-bold">السنة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf3')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">مؤرخ في</label><input type="date" class="form-control form-control-sm" oninput="sync(this, 'inf4')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">اسم التقني</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf8_view')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">الرتبة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf5_view')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">طبيعة الطلب</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf29_view')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">المؤرخ في</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf30_view')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">اسم صاحب الطلب</label><input type="text" id="inf9" class="form-control form-control-sm" oninput="sync(this, 'inf9_view')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">اليوم</label><input type="text" id="inf9" class="form-control form-control-sm" oninput="sync(this, 'inf26_view')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">االشهر</label><input type="text" id="inf9" class="form-control form-control-sm" oninput="sync(this, 'inf27_view')"></div>
+                     <div class="col-md-3"><label class="small fw-bold">السنة</label><input type="text" id="inf9" class="form-control form-control-sm" oninput="sync(this, 'inf28_view')"></div>
+
+                    <div class="col-12 mt-2"><div class="px-2 py-1 bg-light border-start border-3 border-primary fw-bold small">2. طبيعة الملكية و خصائص الموقع</div></div>
+                    <div class="col-md-2"><label class="small fw-bold">طبيعة الملكية</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf11')"></div>
+                    <div class="col-md-2"><label class="small fw-bold text-danger">الإحداثيات (X,Y)</label><input type="text" class="form-control form-control-sm border-danger shadow-sm" oninput="sync(this, 'inf12')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">تسمية المكان</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf13')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">الدائرة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf14')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">البلدية</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf15')"></div>
+                    <div class="col-md-1"><label class="small fw-bold">المشتة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf16')"></div>
+
+                    <div class="col-12 mt-2"><div class="px-2 py-1 bg-light border-start border-3 border-success fw-bold small">3. خصائص المشروع</div></div>
+                    <div class="col-md-2"><label class="small fw-bold">(نعم،لا)شبكة المياه</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf18')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">منبع طبيعي (نعم،لا) في حالة نعم اذكر المسافة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf19')"></div>
+                    <div class="col-md-2"><label class="small fw-bold"> منقب عموممي ( نعم، لا) في حالة نعم اذكر المسافة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf20')"></div>
+                    <div class="col-md-2"><label class="small fw-bold">منقب مرخص( نعم، لا) في حالة نعم اذكر المسافة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf21')"></div>
+                    <div class="col-md-4"><label class="small fw-bold">وجود وادي( نعم، لا) في حالة نعم اذكر المسافة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf22')"></div>
+
+                    <div class="col-12 mt-2"><div class="px-2 py-1 bg-light border-start border-3 border-warning fw-bold small">4. خطر التلوث و الرأي التقني</div></div>
+                    <div class="col-md-3"><label class="small fw-bold">الصرف الصحي</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf23')"></div>
+                    <div class="col-md-3"><label class="small fw-bold">مفرغة عمومية</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'inf24')"></div>
+                    <div class="col-md-6"><label class="small fw-bold text-danger">رأي رئيس القسم</label><input type="text" class="form-control form-control-sm border-danger" oninput="sync(this, 'inf25_view')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="a4-page shadow mx-auto p-5" id="form-constatation">
+          <div class="text-center mb-1">
+    <h5 class="fw-bold">الجمهوريـــة الجزائريـــة الديمقراطيـــة الشعبيـــة</h5>
+    <h5 class="fw-bold mt-1">وزارة الــــري</h5>
+    <div class="mt-1">
+        <img src="image_0.png" style="height: 70px; width: auto;" alt="شعار وزارة الري">
+    </div>
+</div>
+            
+            <div class="d-flex justify-content-between mb-4">
+                <div>
+                    مديرية الري لولاية: <span id="inf1" class="fw-bold border-bottom">..........</span><br>
+                    القسم الفرعي للدائرة: <span id="inf1_dept" class="fw-bold border-bottom">..........</span>
+                </div>
+                   <div class="text-start">
+                    محضـــر رقم: <span id="inf2" class="fw-bold">...</span> / <span id="inf3" class="fw-bold">...</span><br>
+                    مــــؤرخ في: <span id="inf4" class="fw-bold">..........</span>
+                </div>
+            </div>
+
+            <div class="text-center my-4"><h4 class="fw-bold p-2 border border-2 border-dark d-inline-block">محضــر معاينـــة ميدانيــة لنقطـة حفـر</h4></div>
+            
+            <div style="line-height: 2.2;">
+                في يوم: <span id="inf26_view" class="fw-bold border-bottom px-2">...........</span> من شهر: <span id="inf27_view" class="fw-bold border-bottom px-2">.......</span> سنة: <span id="inf28_view" class="fw-bold border-bottom px-2">.......</span>.<br>
+                نحن السيد: <span id="inf8_view" class="fw-bold border-bottom px-2">................</span> بصفتنا: <span id="inf5_view" class="fw-bold border-bottom px-2">................</span>.<br>
+                بناءً على طلب السيد: <span id="inf9_view" class="fw-bold border-bottom px-2">................</span>.<br>
+                المتمثل في طلب: <span id="inf29_view" class="fw-bold border-bottom px-2">................</span>.<br>
+                المؤرخ في: <span id="inf30_view" class="fw-bold border-bottom px-2">................</span>.<br>
+                قمنا في إطار دراسة ملف هذا الطلب بمعاينة ميدانية تمكنا على إثرها من تحديد الخصائص المتعلقة بنقطة الحفر كما يلي:
+            </div>
+
+            <h6 class="fw-bold bg-light p-1 border-bottom mt-3">أولاً: طبيعة الملكية و خصائص الموقع</h6>
+            <div class="px-3 mb-2 small">
+                <div>- طبيعة الملكية: <span id="inf11" class="fw-bold border-bottom">..........</span></div>
+                <div>- الإحداثيات الخاصة بنقطة الحفر: <span id="inf12" class="fw-bold border-bottom text-danger">..........</span></div>
+                <div>- مكان تواجد نقطة الحفر: <span id="inf13" class="fw-bold border-bottom">..............................</span></div>
+                <div class="row">
+                    <div class="col-4">دائرة: <span id="inf14" class="fw-bold border-bottom">..........</span></div>
+                    <div class="col-4">بلدية: <span id="inf15" class="fw-bold border-bottom">..........</span></div>
+                    <div class="col-4">مشتة: <span id="inf16" class="fw-bold border-bottom">..........</span></div>
+                </div>
+            </div>
+
+            <h6 class="fw-bold bg-light p-1 border-bottom mt-2">ثانياً: خصائص المشروع</h6>
+            <div class="px-3 mb-2 small">
+                <div class="row">
+                    <div class="col-6">- شبكة توزيع المياه: <span id="inf18" class="fw-bold">.......</span></div>
+                    <div class="col-6">- منبع طبيعي: <span id="inf19" class="fw-bold">.......</span></div>
+                    <div class="col-6">- منقب عمومي: <span id="inf20" class="fw-bold">.......</span></div>
+                    <div class="col-6">- منقب خاص مرخص: <span id="inf21" class="fw-bold">.......</span></div>
+                    <div class="col-12">- وجود وادي قرب المشروع: <span id="inf22" class="fw-bold">.......</span></div>
+                </div>
+            </div>
+
+            <h6 class="fw-bold bg-light p-1 border-bottom mt-2">ثالثاً: وجود خطر كامن لتلوث</h6>
+            <div class="px-3 mb-2 small">
+                <div class="row">
+                    <div class="col-6">- الصرف الصحي: <span id="inf23" class="fw-bold">..........</span></div>
+                    <div class="col-6">- مفرغة عمومية: <span id="inf24" class="fw-bold">..........</span></div>
+                </div>
+            </div>
+
+            <div class="mt-3 p-2 border rounded">
+                <h6 class="fw-bold text-decoration-underline">رأي وملاحظات رئيس القسم:</h6>
+                <div id="inf25_view" class="fw-bold text-primary p-2" style="min-height: 50px;"></div>
+            </div>
+
+            <div class="row mt-2 text-center">
+                <div class="col-6">
+                    <h6 class="fw-bold small">المكلــف بالمعاينـــة</h4>
+                </div>
+                <div class="col-6">
+                    <h6 class="fw-bold small">رئيـــس القســم الفــرعــي للــري</h4>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="bordereau" class="content-section d-none">
+    <div class="white-box-nav d-flex justify-content-between mb-3 no-print align-items-center bg-white p-3 rounded shadow-sm border" style="width: 60%; margin: auto;">
+        <h4 class="fw-bold text-dark m-0">جدول إرسال (BE)</h4>
+        <div class="d-flex gap-2">
+            <button class="btn btn-dark btn-sm" onclick="backToDashboard()"><i class="fas fa-home"></i> الرئيسية</button>
+            <button class="btn btn-danger btn-sm" onclick="saveAsPDF('form-bordereau', 'جدول_ارسال')">PDF</button>
+            <button class="btn btn-info btn-preview btn-sm text-white" onclick="toggleMode('bordereau')">معاينة</button>
+            <button class="btn btn-success btn-sm" onclick="saveArchive('جدول إرسال', 'be_subject_field', 'form-bordereau')">أرشفة</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()"><i class="fas fa-print"></i> طباعة</button>
+            <button class="btn btn-warning btn-sm" onclick="resetForms()">جديد (مسح)</button> 
+        </div>
+    </div>
+
+    <div class="model-container-reduced no-print mx-auto" style="width: 70%;">
+        <div class="input-form-container p-3 bg-light rounded shadow-sm border-start border-4 border-success">
+            <h6 class="fw-bold mb-3 text-success text-center"><i class="fas fa-folder-open me-2"></i> إدخال بيانات جدول الإرسال</h6>
+            
+            <div class="row g-2">
+                <div class="col-md-4"><label class="small fw-bold">ولاية</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'be1_view')"></div>
+                <div class="col-md-4"><label class="small fw-bold">دائرة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'be2_view')"></div>
+                <div class="col-md-4"><label class="small fw-bold">رقم الجدول</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'be3_view')"></div>
+                <div class="col-md-4"><label class="small fw-bold">السنة</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'be4_view')"></div>
+                <div class="col-md-4"><label class="small fw-bold">التاريخ</label><input type="date" class="form-control form-control-sm" oninput="sync(this, 'be5_view')"></div>
+                <div class="col-md-8"><label class="small fw-bold text-success">المرسل اليه السيد</label><input type="text" class="form-control form-control-sm border-success" oninput="sync(this, 'be6_view')"></div>
+                <div class="col-md-12"><label class="small fw-bold">الموضوع</label><input type="text" id="be_subject_field" class="form-control form-control-sm" value="" oninput="sync(this, 'be7_view')"></div>
+                
+                <div class="col-12 mt-3"><div class="px-2 py-1 bg-success text-white small rounded">تفاصيل الجدول (البيان | العدد | الملاحظة)</div></div>
+                
+                <div class="col-md-6"><textarea class="form-control form-control-sm" placeholder="البيان 1" oninput="sync(this, 'be8_view')"></textarea></div>
+                <div class="col-md-2"><input type="number" id="bec1" class="form-control form-control-sm text-center" value="0" oninput="sync(this, 'be9_view'); calcBe();"></div>
+                <div class="col-md-4"><input type="text" class="form-control form-control-sm" placeholder="ملاحظة 1" oninput="sync(this, 'note1_view')"></div>
+                
+                <div class="col-md-6"><textarea class="form-control form-control-sm" placeholder="البيان 2" oninput="sync(this, 'be10_view')"></textarea></div>
+                <div class="col-md-2"><input type="number" id="bec2" class="form-control form-control-sm text-center" value="0" oninput="sync(this, 'be11_view'); calcBe();"></div>
+                <div class="col-md-4"><input type="text" class="form-control form-control-sm" placeholder="ملاحظة 2" oninput="sync(this, 'note2_view')"></div>
+                
+                <div class="col-md-6"><textarea class="form-control form-control-sm" placeholder="البيان 3" oninput="sync(this, 'be12_view')"></textarea></div>
+                <div class="col-md-2"><input type="number" id="bec3" class="form-control form-control-sm text-center" value="0" oninput="sync(this, 'be13_view'); calcBe();"></div>
+                <div class="col-md-4"><input type="text" class="form-control form-control-sm" placeholder="ملاحظة 3" oninput="sync(this, 'note3_view')"></div>
+
+                <div class="col-12 mt-2"><label class="small fw-bold">نسخة للإعلام إلى</label><input type="text" class="form-control form-control-sm" oninput="sync(this, 'be14_view')"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="a4-page shadow" id="form-bordereau">
+        <div class="text-center">
+            <h5 class="fw-bold">الجمهورية الجزائرية الديمقراطية الشعبية</h5>
+            <h5 class="fw-bold">وزارة الري</h5>
+            <div class="text-start mt-2">مديرية الري لولاية: <span id="be1_view" class="fw-bold border-bottom">..........</span></div>
+             <div class="text-start mt-2">القسم الفرعي للري لدائرة: <span id="be2_view" class="fw-bold border-bottom">..........</span></div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <div>رقم: <span id="be3_view">...</span> / <span id="be4_view">...</span></div>
+            <div>في: <span id="be5_view">..........</span></div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-6 offset-6">
+                <div class="p-3 border text-center fw-bold">
+                    المرســــــل الـــــيه<br>السيـــــد: <span id="be6_view">................</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center my-4"><h3 class="fw-bold text-decoration-underline">جدول إرسال</h3></div>
+        <div class="mb-3"><strong>الموضوع:</strong> <span id="be7_view">..................................</span></div>
+
+        <table class="official-table">
+    <thead>
+        <tr>
+            <th style="width: 8%;">الرقم</th>
+            <th style="width: 47%;">البيــــان</th>
+            <th style="width: 10%;">العدد</th>
+            <th style="width: 35%;">الملاحظات</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>01</td>
+            <td><div id="be8_view">....................</div></td>
+            <td><span id="be9_view">0</span></td>
+            <td><div id="note1_view" style="text-align: center;">/</div></td>
+        </tr>
+        <tr>
+            <td>02</td>
+            <td><div id="be10_view">...................</div></td>
+            <td><span id="be11_view">0</span></td>
+            <td><div id="note2_view" style="text-align: center;">/</div></td>
+        </tr>
+        <tr>
+            <td>03</td>
+            <td><div id="be12_view">...................</div></td>
+            <td><span id="be13_view">0</span></td>
+            <td><div id="note3_view" style="text-align: center;">/</div></td>
+        </tr>
+        <tr class="fw-bold bg-light">
+            <td>/</td>
+            <td class="text-center">المجمـــــــوع:</td>
+            <td><span id="be_total">0</span></td>
+            <td>/</td>
+        </tr>
+    </tbody>
+</table>
+
+        <div class="mt-5">نسخة للإعلام إلى السيد/ <span id="be14_view" class="fw-bold border-bottom">................</span></div>
+        
+        <div class="row mt-5 text-center fw-bold">
+            <div class="col-6 offset-6"><p>الإمضــــاء والختم</p></div>
+        </div>
+    </div>
+</div>
+
+    <div id="archive" class="content-section d-none">
+        <div class="container bg-white p-4 shadow-sm mt-4 rounded">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold"><i class="fas fa-server"></i> الأرشيف المركزي</h4>
+                <button class="btn btn-dark" onclick="backToDashboard()">عودة للرئيسية</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered text-center">
+                    <thead class="table-primary">
+    <tr>
+        <th>نوع الوثيقة</th>
+        <th>المعني/الجهة</th>
+        <th>التاريخ</th> <th>إجراءات</th>
+    </tr>
+</thead>
+                        </tr>
+                    </thead>
+                    <tbody id="archive-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Variables globales
+    let currentEditingIndex = null; 
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzKOM-4CllND2673SrlcRoqrZR4RMyPDECiPVdaEbY4QLvpIvTB2ikorp7rOdjAt-cP/exec";
+    const PIN = "2026"; 
+
+    // --- GESTION DE CONNEXION ---
+    function handleLogin(e) {
+        e.preventDefault();
+        if(document.getElementById('auth_pin').value === PIN) {
+            sessionStorage.setItem('isLogged', 'true');
+            checkLogin();
+        } else { alert("❌ الرقم السري خطأ!"); }
+    }
+
+    function checkLogin() {
+        if(sessionStorage.getItem('isLogged')) {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-dashboard').style.display = 'grid';
+            document.getElementById('app-interface').style.display = 'none';
+        }
+    }
+
+    // --- NAVIGATION ET VIDAGE ---
+    function openSection(id) {
+        // VIDAGE : Si on ouvre un formulaire depuis le dashboard (index est nul), on vide
+        if ((id === 'pv-constatation' || id === 'bordereau') && currentEditingIndex === null) {
+            resetForms();
+        }
+
+        document.getElementById('main-dashboard').style.display = 'none';
+        document.getElementById('app-interface').style.display = 'block';
+        
+        // Masquer toutes les sections
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => section.classList.add('d-none'));
+        
+        // Afficher la section cible
+        const targetSection = document.getElementById(id);
+        if (targetSection) targetSection.classList.remove('d-none');
+
+        if(id === 'archive') renderArchive();
+    }
+
+    function backToDashboard() {
+        currentEditingIndex = null; // Reset de l'index pour le prochain clic
+        document.getElementById('app-interface').style.display = 'none';
+        document.getElementById('main-dashboard').style.display = 'grid';
+    }
+
+    function resetForms() {
+        currentEditingIndex = null;
+        const allInputs = document.querySelectorAll('#app-interface input, #app-interface textarea');
+        allInputs.forEach(input => {
+            input.value = "";
+            // Met à jour l'aperçu visuel (remet les points ...........)
+            input.dispatchEvent(new Event('input'));
+        });
+        if(document.getElementById('be_total')) document.getElementById('be_total').innerText = "0";
+        console.log("تم تفريغ الحقول");
+    }
+
+    function sync(el, tid) {
+        const target = document.getElementById(tid);
+        if(target) {
+            if(target.tagName === "INPUT") target.value = el.value;
+            else target.innerText = el.value || "...........";
+        }
+    }
+
+    // --- GESTION DE L'ARCHIVE (PERSISTANTE) ---
+    async function saveArchive(type, nameFieldId, containerId) {
+        const nameVal = document.getElementById(nameFieldId).value;
+        if (!nameVal) return alert("⚠️ يرجى إدخال الموضوع أولاً");
+
+        const container = document.getElementById(containerId);
+        const section = container.closest('.content-section');
+        
+        // Sécuriser les valeurs dans le HTML
+        section.querySelectorAll('input').forEach(i => i.setAttribute('value', i.value));
+        section.querySelectorAll('textarea').forEach(t => t.textContent = t.value);
+
+        // Capturer les données brutes pour réédition
+        const formData = {};
+        section.querySelectorAll('input, textarea').forEach((input, index) => {
+            formData[`field_${index}`] = input.value;
+        });
+
+        const payload = {
+            type: type,
+            name: nameVal,
+            date: new Date().toLocaleString('ar-DZ'),
+            total_sum: document.getElementById('be_total')?.innerText || "0",
+            html: container.innerHTML,
+            data: formData // Stockage des données pour "Modifier"
+        };
+
+        try {
+            let db = JSON.parse(localStorage.getItem('water_pol_v4') || "[]");
+            
+            if (currentEditingIndex !== null) {
+                db[currentEditingIndex] = payload; // Mise à jour
+                alert("✅ تم تحديث الوثيقة بنجاح");
+            } else {
+                db.push(payload); // Nouveau
+                alert("✅ تم حفظ الوثيقة في الأرشيف");
+            }
+
+            localStorage.setItem('water_pol_v4', JSON.stringify(db));
+            
+            // Sync Cloud si en ligne
+            if (navigator.onLine) {
+                fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+            }
+
+            currentEditingIndex = null;
+            renderArchive();
+            backToDashboard();
+        } catch (e) {
+            alert("⚠️ خطأ في الحفظ: المساحة ممتلئة");
+        }
+    }
+
+    function renderArchive() {
+        const arc = JSON.parse(localStorage.getItem('water_pol_v4') || "[]");
+        const list = document.getElementById('archive-list');
+        if(!list) return;
+
+        list.innerHTML = arc.slice().reverse().map((d, i) => {
+            const realIndex = arc.length - 1 - i;
+            return `
+                <tr>
+                    <td>${d.type}</td>
+                    <td>${d.name}</td>
+                    <td>${d.date}</td> 
+                    <td>
+                        <div class="d-flex gap-1 justify-content-center">
+                            <button class="btn btn-sm btn-info text-white" onclick="viewDoc(${realIndex})">عرض</button>
+                            <button class="btn btn-sm btn-warning" onclick="editDoc(${realIndex})">تعديل</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteDoc(${realIndex})">حذف</button>
+                        </div>
+                    </td>
+                </tr>`;
+        }).join('');
+    }
+
+    function editDoc(index) {
+        const arc = JSON.parse(localStorage.getItem('water_pol_v4'));
+        const doc = arc[index];
+        currentEditingIndex = index; // On bloque le vidage automatique
+
+        if (doc.type === 'معاينة' || doc.type === 'محضر معاينة') {
+            openSection('pv-constatation');
+            fillFormValues('pv-constatation', doc.data);
+        } else {
+            openSection('bordereau');
+            fillFormValues('bordereau', doc.data);
+        }
+    }
+
+    function fillFormValues(sectionId, data) {
+        const section = document.getElementById(sectionId);
+        const inputs = section.querySelectorAll('input, textarea');
+        inputs.forEach((input, index) => {
+            if (data[`field_${index}`] !== undefined) {
+                input.value = data[`field_${index}`];
+                input.dispatchEvent(new Event('input')); // Sync A4
+            }
+        });
+        if(sectionId === 'bordereau') calcBe();
+    }
+
+    function deleteDoc(index) {
+        if(confirm("هل أنت متأكد من الحذف النهائي؟")) {
+            let arc = JSON.parse(localStorage.getItem('water_pol_v4') || "[]");
+            arc.splice(index, 1);
+            localStorage.setItem('water_pol_v4', JSON.stringify(arc));
+            renderArchive();
+        }
+    }
+
+    function viewDoc(i) {
+        const arc = JSON.parse(localStorage.getItem('water_pol_v4'));
+        const doc = arc[i];
+        const w = window.open('', '_blank');
+        w.document.write(`
+            <html>
+            <head>
+                <title>معاينة الأرشيف</title>
+                <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+                <style>
+                    body { font-family: 'Cairo', sans-serif; padding: 20px; direction: rtl; }
+                    .a4-page { background: white; width: 210mm; min-height: 297mm; padding: 20mm; margin: auto; border: 1px solid #ccc; }
+                    .official-table { width: 100%; border-collapse: collapse; }
+                    .official-table th, .official-table td { border: 1px solid black !important; padding: 8px; text-align: center; }
+                    @media print { .no-print { display: none; } }
+                </style>
+            </head>
+            <body>
+                <div class="no-print text-center mb-4"><button class="btn btn-primary" onclick="window.print()">طباعة</button></div>
+                <div class="a4-page">${doc.html}</div>
+            </body>
+            </html>
+        `);
+        w.document.close();
+    }
+
+    // --- OUTILS ---
+    function calcBe() {
+        const n1 = parseFloat(document.getElementById('bec1').value) || 0;
+        const n2 = parseFloat(document.getElementById('bec2').value) || 0;
+        const n3 = parseFloat(document.getElementById('bec3').value) || 0;
+        document.getElementById('be_total').innerText = n1 + n2 + n3;
+    }
+
+    async function saveAsPDF(elementId, fileName) {
+        const element = document.getElementById(elementId);
+        const jspdfLib = window.jspdf ? window.jspdf.jsPDF : (window.jsPDF ? window.jsPDF : null);
+        if (!jspdfLib) return alert("Library not loaded");
+
+        element.style.display = 'block';
+        const canvas = await html2canvas(element, { scale: 2 });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jspdfLib('p', 'mm', 'a4');
+        pdf.addImage(imgData, 'PNG', 0, 0, 210, (canvas.height * 210) / canvas.width);
+        pdf.save(`${fileName}.pdf`);
+    }
+
+    function toggleMode(id) { document.getElementById(id).classList.toggle('preview-mode'); }
+    
+    // Initialisation au chargement
+    
+   
+</script>
+</body>
+</html>
